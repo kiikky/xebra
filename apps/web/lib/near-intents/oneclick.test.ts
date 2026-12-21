@@ -48,8 +48,8 @@ describe("1Click client", () => {
   it("throws OneClickError with the server message on 4xx JSON body", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(JSON.stringify({ message: "Amount too small" }), { status: 400 }),
+      vi.fn(
+        async () => new Response(JSON.stringify({ message: "Amount too small" }), { status: 400 }),
       ),
     );
     await expect(quote(SAMPLE_QUOTE_REQ)).rejects.toSatisfy(
@@ -61,8 +61,9 @@ describe("1Click client", () => {
   it("throws OneClickError with friendly guidance on 5xx", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () =>
-        new Response(JSON.stringify({ message: "Internal server error" }), { status: 500 }),
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ message: "Internal server error" }), { status: 500 }),
       ),
     );
     await expect(quote(SAMPLE_QUOTE_REQ)).rejects.toSatisfy(
@@ -74,7 +75,10 @@ describe("1Click client", () => {
   });
 
   it("throws OneClickError with fallback message on malformed non-JSON error body", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>bad gateway</html>", { status: 422 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("<html>bad gateway</html>", { status: 422 })),
+    );
     await expect(quote(SAMPLE_QUOTE_REQ)).rejects.toSatisfy(
       (err: unknown) =>
         err instanceof OneClickError && err.status === 422 && err.message === "1Click answered 422",
