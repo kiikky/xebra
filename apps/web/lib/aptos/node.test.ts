@@ -46,10 +46,16 @@ describe("Aptos node fetch reads", () => {
     );
     expect(await aptosUsdcBalance("0x1")).toBe(12_500_000n);
 
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("err", { status: 503 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("err", { status: 503 })),
+    );
     await expect(aptosUsdcBalance("0x1")).rejects.toThrow("503");
 
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(["not-a-num"]), { status: 200 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(JSON.stringify(["not-a-num"]), { status: 200 })),
+    );
     await expect(aptosUsdcBalance("0x1")).rejects.toThrow("unexpected balance");
   });
 
@@ -60,7 +66,10 @@ describe("Aptos node fetch reads", () => {
     );
     expect(await aptosSequenceNumber("0x1")).toBe(42n);
 
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 404 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("{}", { status: 404 })),
+    );
     expect(await aptosSequenceNumber("0x1")).toBeNull();
   });
 
